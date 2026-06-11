@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资源 · Soul Guitar</title>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html"><span class="g">Soul Guitar</span></a>
+  <nav>
+    <a href="index.html">首页</a>
+    <a href="learn.html">教科书</a>
+    <a href="tools.html">练习</a>
+    <a href="progress.html">进度</a>
+    <a href="glossary.html">术语</a>
+    <a href="resources.html" class="active">资源</a>
+  </nav>
+</div></header>
+
+<div class="wrap" style="padding-top:30px;padding-bottom:60px">
+  <h1 style="font-size:clamp(34px,5.5vw,56px);font-weight:800;letter-spacing:-.035em;text-align:left;margin-bottom:10px">资源</h1>
+  <p style="text-align:left;color:var(--ink-3);margin-bottom:30px">全部免费或便宜的 Pills Music 平替。视频按章节归类——配合教科书看最有效。</p>
+
+  <h2 style="font-size:24px;font-weight:700;margin:10px 0 4px">书 · 课程 · 工具</h2>
+  <p style="color:var(--ink-3);font-size:14px;margin-bottom:18px"><span class="ptag free">免费</span> <span class="ptag cheap">便宜买断</span> <span class="ptag sub">订阅</span></p>
+  <div class="rgrid" style="margin-bottom:40px">
+    <div class="rcard"><div class="rc">常驻频道</div>
+      <a class="rsrc" href="https://www.tastyguitar.com/rnb-soul/" target="_blank"><div class="name">Tasty Guitar（Rick Stickney）<span class="ptag free">免费</span></div><div class="desc">R&B/Soul/Funk 专精，最直接的 Pills 平替。</div></a>
+      <a class="rsrc" href="https://www.youtube.com/channel/UCe2OJ09kz2MEl6k4nsCMP6Q" target="_blank"><div class="name">Tomo Fujita<span class="ptag free">免费</span></div><div class="desc">Berklee 教授、John Mayer 的老师，慢练 + groove。</div></a>
+      <a class="rsrc" href="https://www.youtube.com/@SignalsMusicStudio" target="_blank"><div class="name">Signals Music Studio<span class="ptag free">免费</span></div><div class="desc">最好的吉他乐理频道。</div></a>
+    </div>
+    <div class="rcard"><div class="rc">书 · 一次买断</div>
+      <a class="rsrc" href="https://www.fundamental-changes.com/book/neo-soul-guitar-book/" target="_blank"><div class="name">The Neo-Soul Guitar Book<span class="ptag cheap">便宜买断</span></div><div class="desc">Pratt/Neyens + Mark Lettieri，带音视频。</div></a>
+      <a class="rsrc" href="https://www.tedgreene.com/" target="_blank"><div class="name">Ted Greene – Modern Chord Progressions<span class="ptag cheap">便宜买断</span></div><div class="desc">把每个声位还原成"移动的声部"。</div></a>
+      <a class="rsrc" href="https://www.amazon.com/s?k=andy+aledort+hendrix+transcription" target="_blank"><div class="name">Andy Aledort – Hendrix 扒谱<span class="ptag cheap">便宜买断</span></div><div class="desc">先耳朵扒，再用它校验指法。</div></a>
+    </div>
+    <div class="rcard"><div class="rc">便宜订阅</div>
+      <a class="rsrc" href="https://www.pickupmusic.com/master-classes/neo-soul-pathway" target="_blank"><div class="name">Pickup Music – Neo-Soul Pathway<span class="ptag sub">~$10/月</span></div><div class="desc">最接近系统课程，先免费试用。</div></a>
+      <a class="rsrc" href="https://truefire.com/courses/guitar-lessons/neo-soul-guidebook/c1195" target="_blank"><div class="name">TrueFire – Neo Soul Guidebook<span class="ptag cheap">常打折</span></div><div class="desc">大量 R&B/soul 课程，常促销。</div></a>
+    </div>
+    <div class="rcard"><div class="rc">扒带/录音工具</div>
+      <a class="rsrc" href="https://www.seventhstring.com/xscribe/overview.html" target="_blank"><div class="name">Transcribe!<span class="ptag cheap">$39 一次性</span></div><div class="desc">不变调慢放、循环、看波形。</div></a>
+      <a class="rsrc" href="https://moises.ai/" target="_blank"><div class="name">Moises AI<span class="ptag free">免费档</span></div><div class="desc">AI 分轨抽吉他/鼓/贝斯。</div></a>
+      <a class="rsrc" href="https://www.youtube.com/results?search_query=neo+soul+backing+track+drums+bass+only" target="_blank"><div class="name">鼓贝 stem 伴奏<span class="ptag free">免费</span></div><div class="desc">搜"&lt;调&gt; neo soul backing track drums bass only"。</div></a>
+    </div>
+  </div>
+
+  <h2 style="font-size:24px;font-weight:700;margin:10px 0 4px">视频库 · 按章节</h2>
+  <p style="color:var(--ink-3);font-size:14px;margin-bottom:20px">点开即在本页观看。每条都对应教科书某一章的学习目标。</p>
+  <div id="videoLib"></div>
+</div>
+
+<footer><p class="m">资源 · Soul Guitar · 80+ 条精选免费视频 · 2026</p></footer>
+
+<script src="assets/js/data.js"></script>
+<script>
+  (function () {
+    const lib = document.getElementById('videoLib');
+    const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    BOOK.forEach(p => p.chapters.forEach(c => {
+      if (!c.videos || !c.videos.length) return;
+      const sec = document.createElement('div'); sec.style.marginBottom = '34px';
+      sec.innerHTML = `<div class="vid-lbl">第 ${c.n} 章 · ${esc(c.title)}</div>` +
+        `<div class="vcards">` + c.videos.map(v => `<div class="vcard" data-vid="${v.id}"><div class="vthumb"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><div class="vplay"><span></span></div></div><div class="vmeta"><div class="vt">${esc(v.t)}</div><div class="vd">${esc(v.d)}</div><div class="vf">点开在本页看 · 免费</div></div></div>`).join('') + `</div>`;
+      lib.appendChild(sec);
+    }));
+    lib.querySelectorAll('.vcard').forEach(card => card.addEventListener('click', () => {
+      const id = card.dataset.vid;
+      card.querySelector('.vthumb').innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    }, { once: true }));
+  })();
+</script>
+</body>
+</html>

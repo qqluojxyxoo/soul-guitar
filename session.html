@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日训练 · Soul Guitar</title>
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  body{background:var(--bg)}
+  .ses-top{display:flex;align-items:center;gap:14px;max-width:720px;margin:0 auto;padding:20px 22px}
+  .ses-top .x{margin-left:auto;font-size:15px;color:var(--ink-3)}
+  .dots{display:flex;gap:7px;flex-wrap:wrap}
+  .dot7{width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,.18)}
+  .dot7.on{background:var(--blue);transform:scale(1.25)}
+  .dot7.done{background:var(--green)}
+  .ses-card{max-width:720px;margin:14px auto;background:var(--card);border:1px solid var(--line-2);border-radius:10px;box-shadow:var(--sh-h);padding:40px 38px;text-align:center;min-height:60vh;display:flex;flex-direction:column;justify-content:center}
+  .ses-phase{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.05em}
+  .ses-name{font-family:var(--display);font-size:clamp(28px,4.2vw,40px);font-weight:600;letter-spacing:-.025em;margin:8px 0 4px}
+  .ses-count{font-family:var(--display);font-size:56px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:10px 0}
+  .ses-inst{font-size:clamp(18px,2.6vw,22px);color:var(--ink);line-height:1.5;max-width:540px;margin:6px auto 18px;font-weight:500}
+  .ses-sub{font-size:15px;color:var(--ink-3);max-width:520px;margin:0 auto 22px;line-height:1.5}
+  .ses-met{margin:10px auto 20px;display:none}
+  .ses-met .met-beats{display:flex;justify-content:center;gap:10px}
+  .ses-controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .ses-done-screen{display:none}
+  .summary-line{font-size:17px;color:var(--ink-2);margin:8px 0}
+</style>
+</head>
+<body>
+<div class="ses-top">
+  <span style="font-weight:700">今日训练</span>
+  <div class="dots" id="dots"></div>
+  <a class="x" href="tools.html">退出 ✕</a>
+</div>
+
+<div class="ses-card" id="card">
+  <div id="active">
+    <div class="ses-phase" id="phaseLabel">准备</div>
+    <div class="ses-name" id="phaseName">今日训练</div>
+    <div class="ses-count" id="count">25:00</div>
+    <div class="ses-inst" id="inst">选一个时长，开始今天的 25 分钟。全程只跟着屏幕上这一件事做。</div>
+    <div class="ses-sub" id="sub"></div>
+    <div class="ses-met" id="sesMet"><div class="met-beats" id="sesBeats"></div></div>
+    <div class="ses-controls" id="controls">
+      <button class="chip" data-min="10">10 分钟</button>
+      <button class="chip on" data-min="25">25 分钟</button>
+      <button class="chip" data-min="40">40 分钟</button>
+      <button class="btn lg" id="startBtn">开始 </button>
+    </div>
+  </div>
+  <div class="ses-done-screen" id="doneScreen">
+    <div class="ses-name">练完了 </div>
+    <div class="summary-line" id="sumDays"></div>
+    <div class="ses-sub">把刚才录的那一条听一遍，对照"过关标准"听——哪里稳了、哪里还飘。</div>
+    <div class="ses-controls">
+      <a class="btn" href="tools.html">回到练习页</a>
+      <a class="btn ghost" href="learn.html">去学下一章</a>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/progress.js"></script>
+<script src="assets/js/session.js"></script>
+</body>
+</html>

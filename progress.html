@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>进度 · Soul Guitar</title>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html"><span class="g">Soul Guitar</span></a>
+  <nav>
+    <a href="index.html">首页</a>
+    <a href="learn.html">教科书</a>
+    <a href="tools.html">练习</a>
+    <a href="progress.html" class="active">进度</a>
+    <a href="glossary.html">术语</a>
+    <a href="resources.html">资源</a>
+  </nav>
+</div></header>
+
+<div class="wrap" style="padding-top:30px;padding-bottom:60px">
+  <h1 style="font-size:clamp(34px,5.5vw,56px);font-weight:800;letter-spacing:-.035em;text-align:left;margin-bottom:10px">你的进度</h1>
+  <p style="text-align:left;color:var(--ink-3);margin-bottom:26px">这里量的不是"看了多少章"，而是"<b>你真能做到什么</b>"。下面 12 条做到了，你就是真的会弹 R&B/neo-soul 了。</p>
+
+  <div class="row" style="gap:14px;margin-bottom:30px">
+    <span class="streak-chip">连续 <b data-streak>0</b> 天</span>
+    <span class="streak-chip" style="background:var(--blue-soft);color:var(--blue)">学完 <span id="chDone">0</span>/20 章</span>
+    <span class="streak-chip" style="background:var(--green-soft);color:var(--green)">能力 <span id="ckDone">0</span>/12 项</span>
+  </div>
+
+  <h2 style="font-size:22px;font-weight:700;margin:6px 0 4px">课程地图</h2>
+  <p style="color:var(--ink-3);font-size:14px;margin-bottom:16px">绿色 = 已标记完成。点格子直接跳到那一章。</p>
+  <div class="mastery" id="mastery" style="margin-bottom:40px"></div>
+
+  <h2 style="font-size:22px;font-weight:700;margin:6px 0 4px">12 项硬能力（真牛逼的标准）</h2>
+  <p style="color:var(--ink-3);font-size:14px;margin-bottom:6px">每一条都要：<b>冷启动能做</b> + <b>录下来/连对为证</b> + <b>隔天再成功一次</b>，才勾上。别凭感觉勾。</p>
+  <div class="checks" id="checks"></div>
+</div>
+
+<footer><p class="m">进度 · Soul Guitar · 量能力，不量出勤 · 2026</p></footer>
+
+<script src="assets/js/progress.js"></script>
+<script src="assets/js/data.js"></script>
+<script>
+(function(){
+  const CK_KEY='sg-checks-v1';
+  const CHECKS=[
+    {d:'节奏',t:'能用 80 BPM 稳住两分钟 16 分 groove，不丢细分、不丢 2/4 重拍。'},
+    {d:'指板',t:'能从任意根音、在至少 3 个把位弹出 maj7 / m7 / 7 / m9 / 9 / 13 voicing。'},
+    {d:'声部',t:'能连接 4 个和弦，让每个上方声部每次移动尽量不超过 3 个半音。'},
+    {d:'耳朵',t:'陌生根音/voicing 下，听辨 maj7 / m7 / 7 / m9 / 9 准确率 ≥ 85%。'},
+    {d:'耳朵',t:'能听辨八度内的上行、下行、和声音程，准确率 ≥ 85%。'},
+    {d:'节奏',t:'能给基本 groove 加闷击、提前音、休止，而不改变底层脉搏。'},
+    {d:'即兴',t:'能即兴 16 小节：强拍落和弦音，弱拍用有意的趋近音。'},
+    {d:'词汇',t:'在 ii–V–I 里，每个和弦都能不停顿地够到它的 3 音或 7 音。'},
+    {d:'编配',t:'能用转位给一段简单旋律配和声，且旋律始终在最高声部。'},
+    {d:'演奏',t:'能完整扒下并演奏一段 R&B/neo-soul（节奏、articulation、力度、音色都还原）。'},
+    {d:'编配',t:'能给同一条进行做 3 种不同伴奏：稀疏 pocket / 切分 groove / chord-melody。'},
+    {d:'演奏',t:'能录一条完整 take：时值稳、噪音受控、有动态、不中断重来。'}
+  ];
+  let done=[]; try{done=JSON.parse(localStorage.getItem(CK_KEY)||'[]')}catch(e){}
+  const wrap=document.getElementById('checks');
+  function render(){
+    wrap.innerHTML=CHECKS.map((c,i)=>`<div class="check${done.includes(i)?' on':''}" data-i="${i}"><div class="ck">✓</div><div class="ct"><b>[${c.d}]</b> ${c.t}</div></div>`).join('');
+    document.getElementById('ckDone').textContent=done.length;
+  }
+  render();
+  wrap.addEventListener('click',e=>{const el=e.target.closest('.check');if(!el)return;const i=+el.dataset.i;done.includes(i)?done=done.filter(x=>x!==i):done.push(i);localStorage.setItem(CK_KEY,JSON.stringify(done));render();});
+  // 课程地图
+  const flat=[];BOOK.forEach(p=>p.chapters.forEach(c=>flat.push(c)));
+  const dch=window.Progress?Progress.doneChapters():new Set();
+  document.getElementById('mastery').innerHTML=flat.map(c=>`<a class="mnode${dch.has(c.id)?' done':''}" href="learn.html#${c.id}" title="${c.title}">${c.n}</a>`).join('');
+  document.getElementById('chDone').textContent=dch.size;
+  if(window.Progress){const st=Progress.streak();document.querySelectorAll('[data-streak]').forEach(e=>e.textContent=st);}
+})();
+</script>
+</body>
+</html>

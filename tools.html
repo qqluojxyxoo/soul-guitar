@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>练习 · Soul Guitar</title>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html"><span class="g">Soul Guitar</span></a>
+  <nav>
+    <a href="index.html">首页</a>
+    <a href="learn.html">教科书</a>
+    <a href="tools.html" class="active">练习</a>
+    <a href="progress.html">进度</a>
+    <a href="glossary.html">术语</a>
+    <a href="resources.html">资源</a>
+  </nav>
+</div></header>
+
+<div class="wrap" style="padding-top:30px;padding-bottom:60px">
+  <h1 style="font-size:clamp(34px,5.5vw,56px);font-weight:800;letter-spacing:-.035em;text-align:left;margin-bottom:10px">练习</h1>
+  <p style="text-align:left;color:var(--ink-3);margin-bottom:30px">耳朵 + 手 + 节奏。听辨和 voice-leading 是把你和"只会背 lick 的人"拉开差距的关键——每天来刷几轮。</p>
+
+  <!-- 今日训练入口 -->
+  <div class="tool" style="background:linear-gradient(135deg,var(--blue-soft),var(--purple-soft));text-align:center">
+    <h3>今日训练（25 分钟引导）</h3>
+    <p class="desc" style="margin-bottom:16px">不知道该练什么？点开它，跟着一步步走：热身 → 补弱项 → 单点突破 → 套进音乐 → 录一条。全程只显示当前这一件事。</p>
+    <a class="btn lg" href="session.html">进入今日训练 →</a>
+  </div>
+
+  <!-- 听辨和弦 -->
+  <div class="tool" id="chordEar">
+    <h3>听辨和弦音色</h3>
+    <p class="desc">neo-soul 的和声全靠耳朵。听一个和弦，<b>3 秒内</b>说出它是哪种。答错会立刻放对的给你对比。</p>
+    <div class="row" style="margin-bottom:10px"><span style="font-size:13px;color:var(--ink-4)">先从两种对比开始，稳了再上全部：</span>
+      <button class="chip on q-stage" data-stage="0">入门 · maj7 vs m7</button>
+      <button class="chip q-stage" data-stage="1">进阶 · 全部 5 种</button></div>
+    <button class="btn q-start q-big-btn">开始听辨 </button>
+    <div class="q-body" style="display:none">
+      <div class="row" style="margin-bottom:6px"><button class="chip q-replay">重听</button><button class="chip q-arp">拆成单音</button></div>
+      <div class="q-opts"></div>
+      <div class="q-fb"></div>
+      <div class="q-score"></div>
+      <div class="q-bytype" style="font-size:12.5px;color:var(--ink-4);text-align:center;margin-top:10px"></div>
+    </div>
+  </div>
+
+  <!-- 听辨音程 -->
+  <div class="tool" id="intervalEar">
+    <h3>听辨音程</h3>
+    <p class="desc">听两个音，说出它们差几度。先在脑子里哼出来，再选。</p>
+    <button class="btn q-start q-big-btn">开始听辨 </button>
+    <div class="q-body" style="display:none">
+      <div class="row" style="margin-bottom:6px"><button class="chip q-replay">重听</button></div>
+      <div class="q-opts"></div>
+      <div class="q-fb"></div>
+      <div class="q-score"></div>
+    </div>
+  </div>
+
+  <!-- Voice-Leading -->
+  <div class="tool" id="voiceLeading">
+    <h3>Voice-Leading：选最近的转位</h3>
+    <p class="desc">给你当前和弦，再给下一个和弦。选出<b>每个声部动得最少</b>的那个转位——这就是让换和弦"顺"起来的秘密。</p>
+    <button class="btn q-start q-big-btn">开始练习 </button>
+    <div class="vl-body" style="display:none">
+      <div class="vl-a"></div>
+      <div class="vl-prompt"></div>
+      <div class="vl-opts"></div>
+      <div class="vl-fb"></div>
+      <div class="q-score"></div>
+    </div>
+  </div>
+
+  <!-- 今日练习作业 -->
+  <div class="tool">
+    <h3>今日作业卡</h3>
+    <p class="desc">不只给你一个调，给你一份能直接练的作业。</p>
+    <div class="daily" id="dailyTool" style="margin:0">
+      <div class="k">今日作业</div><div class="assign">…</div><div class="hint">…</div>
+      <button class="btn ghost" id="rollBtn">换一张 ↻</button>
+    </div>
+  </div>
+
+  <!-- 节拍器 -->
+  <div class="tool" id="metronome">
+    <h3>节拍器</h3>
+    <p class="desc">练 pocket 的硬道理：重音<b>只放在第 2、4 拍</b>，自己撑住 1、3 拍。开头有一小节预备拍带你进。</p>
+    <div class="met-bpm"><span id="bpmVal">84</span><small> BPM</small></div>
+    <div class="met-beats" id="beatRow"></div>
+    <div class="row" style="margin-bottom:14px">
+      <button class="btn" id="metToggle">开始</button>
+      <button class="chip" id="tapBtn">敲击测速</button>
+      <button class="chip" data-bpm="-4">−4</button>
+      <button class="chip" data-bpm="4">+4</button>
+    </div>
+    <input type="range" id="bpmSlider" min="40" max="200" value="84" style="display:block;margin:0 auto 18px">
+    <div class="row" style="gap:18px;justify-content:center">
+      <div><div style="font-size:12px;color:var(--ink-4);margin-bottom:6px;text-align:center">重音</div>
+        <div class="row"><button class="chip on" data-accent="24">只响 2、4 拍</button><button class="chip" data-accent="one">重音在 1</button><button class="chip" data-accent="all">每拍都响</button></div></div>
+    </div>
+    <div class="row" style="gap:18px;margin-top:14px">
+      <div><div style="font-size:12px;color:var(--ink-4);margin-bottom:6px;text-align:center">每小节拍数</div>
+        <div class="row"><button class="chip on" data-beats="4">4</button><button class="chip" data-beats="3">3</button><button class="chip" data-beats="2">2</button></div></div>
+      <div><div style="font-size:12px;color:var(--ink-4);margin-bottom:6px;text-align:center">细分（非 2&4 时）</div>
+        <div class="row"><button class="chip on" data-sub="1">四分</button><button class="chip" data-sub="2">八分</button><button class="chip" data-sub="4">十六分</button></div></div>
+    </div>
+  </div>
+
+  <!-- 三和弦浏览器 -->
+  <div class="tool" id="explorer">
+    <h3>三和弦浏览器</h3>
+    <p class="desc">选根音、大/小、弦组，自动画出<b>三个转位</b>的指板图（音名、根音、最高音都标好）。第 4 章的核心。</p>
+    <div class="fb-legend"><i><span class="sw root"></span>根音</i><i><span class="sw note"></span>其他和弦音</i><i><span class="sw top"></span>最高音</i><i>✕ 不弹 · ○ 空弦 · 圈内字母=音名</i></div>
+    <div class="row" style="gap:12px;margin-bottom:8px">
+      <label>根音 <select id="exRoot"></select></label>
+      <span>·</span>
+      <button class="chip on" data-qual="maj">大三和弦</button>
+      <button class="chip" data-qual="min">小三和弦</button>
+      <span>·</span>
+      <button class="chip on" data-set="1-2-3">弦组 1-2-3</button>
+      <button class="chip" data-set="2-3-4">2-3-4</button>
+      <button class="chip" data-set="3-4-5">3-4-5</button>
+    </div>
+    <div class="shapes" id="exOut" style="justify-content:center"></div>
+  </div>
+
+  <!-- 分段计时器 -->
+  <div class="tool" id="practiceTimer">
+    <h3>分段练习计时器</h3>
+    <p class="desc">把一次练习切成四段：慢练 → 连贯 → groove → 录音回放。换段会"叮"一声。</p>
+    <div class="row" style="margin-bottom:16px">
+      <button class="chip" data-min="10">10 分钟</button>
+      <button class="chip on" data-min="20">20 分钟</button>
+      <button class="chip" data-min="40">40 分钟</button>
+    </div>
+    <div class="phase-tag" id="phaseTag">①慢练</div>
+    <div class="timer-big" id="timerBig">6:00</div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="timerToggle">开始</button><button class="chip" id="timerReset">重置</button></div>
+  </div>
+</div>
+
+<footer><p class="m">练习 · Soul Guitar · 2026</p></footer>
+
+<script src="assets/js/progress.js"></script>
+<script src="assets/js/fretboard.js"></script>
+<script src="assets/js/trainers.js"></script>
+<script src="assets/js/tools.js"></script>
+</body>
+</html>

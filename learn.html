@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教科书 · Soul Guitar</title>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html"><span class="g">Soul Guitar</span></a>
+  <nav>
+    <a href="index.html">首页</a>
+    <a href="learn.html" class="active">教科书</a>
+    <a href="tools.html">练习</a>
+    <a href="progress.html">进度</a>
+    <a href="glossary.html">术语</a>
+    <a href="resources.html">资源</a>
+  </nav>
+</div></header>
+
+<div class="menu-btn" id="menuBtn">☰</div>
+<div class="scrim" id="scrim"></div>
+<div class="reader">
+  <aside class="side" id="side">
+    <div class="prog-wrap"><div class="prog-bar" id="progBar"></div></div>
+    <div class="prog-txt" id="progTxt">已完成 0 / 20 章</div>
+    <input class="search" id="tocSearch" placeholder="搜索章节 / 概念…">
+    <nav id="toc"></nav>
+  </aside>
+  <main class="reader-main"><div id="chapterView"></div></main>
+</div>
+
+<script src="assets/js/progress.js"></script>
+<script src="assets/js/fretboard.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/glossary.js"></script>
+<script src="assets/js/learn.js"></script>
+</body>
+</html>
